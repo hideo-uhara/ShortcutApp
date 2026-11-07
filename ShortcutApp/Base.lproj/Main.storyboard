@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BOb-Uz-YH8">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Splash View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="SplashViewController" customModule="ShortcutApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ShortcutApp" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hQY-SL-b4C">
+                                <rect key="frame" x="125" y="410" width="143" height="32"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="hQY-SL-b4C" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="5uE-el-tcy"/>
+                            <constraint firstItem="hQY-SL-b4C" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="9tj-uU-zTE"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="BPX-3L-njM"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="541" y="-199"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="sVA-9u-Q9m">
+            <objects>
+                <navigationController id="BOb-Uz-YH8" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="IIf-3E-tNb">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="Mh2-lw-5H2"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="5OB-hY-ejl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-292" y="-198"/>
+        </scene>
+        <!--ShortcutApp-->
+        <scene sceneID="va0-qd-5i6">
+            <objects>
+                <viewController storyboardIdentifier="ViewController" title="ShortcutApp" id="XOL-Ja-PDv" customClass="ViewController" customModule="ShortcutApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="jjP-tR-KR0">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="TcA-cy-8Xm">
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="10" id="Kqi-Qf-C8f">
+                                        <rect key="frame" x="10" y="8" width="373" height="94.333333333333329"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Status:" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mrV-1E-oTh">
+                                                <rect key="frame" x="20" y="30.000000000000004" width="273.33333333333331" height="34.333333333333343"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="By9-Kn-YUa">
+                                                <rect key="frame" x="303.33333333333331" y="30.000000000000004" width="49.666666666666686" height="34.333333333333343"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="play.circle" catalog="system"/>
+                                                <connections>
+                                                    <action selector="playButtonAction:" destination="XOL-Ja-PDv" eventType="touchUpInside" id="EC7-pP-KJj"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <viewLayoutGuide key="safeArea" id="b4p-eq-Faz"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <edgeInsets key="layoutMargins" top="30" left="20" bottom="30" right="20"/>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Fae-xn-Dkw">
+                                        <rect key="frame" x="10" y="112.33333333333334" width="373" height="80.333333333333343"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Folder:" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nVA-dm-hvk">
+                                                <rect key="frame" x="20" y="30" width="269.33333333333331" height="20.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="psR-RS-W34">
+                                                <rect key="frame" x="299.33333333333331" y="30" width="53.666666666666686" height="20.333333333333329"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="folder" catalog="system"/>
+                                                <connections>
+                                                    <action selector="folderButtonAction:" destination="XOL-Ja-PDv" eventType="touchUpInside" id="ivE-Va-CC5"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <edgeInsets key="layoutMargins" top="30" left="20" bottom="30" right="20"/>
+                                    </stackView>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tJ3-AT-lQA">
+                                        <rect key="frame" x="10" y="202.66666666666669" width="373" height="548.33333333333326"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <prototypes>
+                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="TableViewCell" rowHeight="72" id="tVH-Us-C7r" customClass="TableViewCell" customModule="ShortcutApp" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="50.333333969116211" width="373" height="72"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="tVH-Us-C7r" id="Nxc-xH-UM4">
+                                                    <rect key="frame" x="0.0" y="0.0" width="373" height="72"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" tag="1" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="250" text="Daily.txt" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="xM1-SB-vh7">
+                                                            <rect key="frame" x="10" y="26" width="353" height="20.333333333333329"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="xM1-SB-vh7" firstAttribute="centerY" secondItem="Nxc-xH-UM4" secondAttribute="centerY" id="ACh-9W-yYI"/>
+                                                        <constraint firstAttribute="trailing" secondItem="xM1-SB-vh7" secondAttribute="trailing" constant="10" id="sJO-w3-zj7"/>
+                                                        <constraint firstItem="xM1-SB-vh7" firstAttribute="leading" secondItem="Nxc-xH-UM4" secondAttribute="leading" constant="10" id="wMY-jE-4dG"/>
+                                                    </constraints>
+                                                </tableViewCellContentView>
+                                            </tableViewCell>
+                                        </prototypes>
+                                        <connections>
+                                            <outlet property="dataSource" destination="XOL-Ja-PDv" id="5zN-ht-BOz"/>
+                                            <outlet property="delegate" destination="XOL-Ja-PDv" id="QSu-z3-fOn"/>
+                                        </connections>
+                                    </tableView>
+                                </subviews>
+                                <edgeInsets key="layoutMargins" top="8" left="10" bottom="8" right="10"/>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="4KI-ka-l1H"/>
+                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="4KI-ka-l1H" firstAttribute="trailing" secondItem="TcA-cy-8Xm" secondAttribute="trailing" id="Awb-Oe-VqP"/>
+                            <constraint firstItem="TcA-cy-8Xm" firstAttribute="top" secondItem="4KI-ka-l1H" secondAttribute="top" id="ROH-3J-QOg"/>
+                            <constraint firstItem="4KI-ka-l1H" firstAttribute="bottom" secondItem="TcA-cy-8Xm" secondAttribute="bottom" id="aZh-8b-ZIj"/>
+                            <constraint firstItem="TcA-cy-8Xm" firstAttribute="leading" secondItem="4KI-ka-l1H" secondAttribute="leading" id="duy-RO-Oe9"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="folderButton" destination="psR-RS-W34" id="KUz-XQ-lry"/>
+                        <outlet property="folderLabel" destination="nVA-dm-hvk" id="oe5-9f-Qxe"/>
+                        <outlet property="playButton" destination="By9-Kn-YUa" id="uen-Yp-h68"/>
+                        <outlet property="statusLabel" destination="mrV-1E-oTh" id="bCw-wd-xcq"/>
+                        <outlet property="tableView" destination="tJ3-AT-lQA" id="Wae-Hd-3T8"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="V8y-2a-9yw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="540" y="474"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="folder" catalog="system" width="128" height="100"/>
+        <image name="play.circle" catalog="system" width="128" height="128"/>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
