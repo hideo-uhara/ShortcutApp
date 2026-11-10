@@ -13,8 +13,12 @@ struct ListFilesIntent: LongRunningIntent, CancellableIntent {
 	
 	@MainActor
 	func perform() async throws -> some IntentResult {
+		let shortcutApp: ShortcutApp = ShortcutApp.shared
+		
+		shortcutApp.updateBookmarkData()
+		
 		do {
-			if ShortcutApp.shared.url == nil {
+			if shortcutApp.url == nil {
 				try await requestConfirmation(dialog: IntentDialog("Please select the folder."))
 				// アプリをフォアグランドにする
 				try await continueInForeground(nil, alwaysConfirm: false)
@@ -23,14 +27,14 @@ struct ListFilesIntent: LongRunningIntent, CancellableIntent {
 			
 			var isDirectory: ObjCBool = false
 			
-			if !FileManager.default.fileExists(atPath: ShortcutApp.shared.url.fullPath(), isDirectory: &isDirectory) || !isDirectory.boolValue {
+			if !FileManager.default.fileExists(atPath: shortcutApp.url.fullPath(), isDirectory: &isDirectory) || !isDirectory.boolValue {
 				try await requestConfirmation(dialog: IntentDialog("The folder does not exist."))
 				// アプリをフォアグランドにする
 				try await continueInForeground(nil, alwaysConfirm: false)
 				return .result()
 			}
 			
-			if ShortcutApp.shared.startedType != .none { // 実行中かチェック
+			if shortcutApp.startedType != .none { // 実行中かチェック
 				try await requestConfirmation(dialog: IntentDialog("Already Started."))
 				// アプリをフォアグランドにする
 				try await continueInForeground(nil, alwaysConfirm: false)
@@ -42,14 +46,14 @@ struct ListFilesIntent: LongRunningIntent, CancellableIntent {
 			return .result()
 		}
 		
-		ShortcutApp.shared.startedType = .fromAppIntent
+		shortcutApp.startedType = .fromAppIntent
 		NotificationCenter.default.post(name: ShortcutApp.UpdateContentNotification, object: self, userInfo: nil)
 		
 		let result = try await performBackgroundTask { @Sendable in
 			var files: [URL] = []
 			
 			do {
-				files = try await ShortcutApp.shared.listFiles(callback: { (message, count, total) in
+				files = try await shortcutApp.listFiles(callback: { (message, count, total) in
 					if total != -1 { // totalとcountが有効になった時
 						#if DEBUG
 						print("\(count + 1)/\(total)")
@@ -74,9 +78,9 @@ struct ListFilesIntent: LongRunningIntent, CancellableIntent {
 			print(reason)
 		}
 		
-		ShortcutApp.shared.files = result
-		ShortcutApp.shared.startedType = .none
-		ShortcutApp.shared.needUpdateContent = true
+		shortcutApp.files = result
+		shortcutApp.startedType = .none
+		shortcutApp.needUpdateContent = true
 		NotificationCenter.default.post(name: ShortcutApp.UpdateContentNotification, object: self, userInfo: nil)
 		
 		return .result()
