@@ -7,6 +7,9 @@ import UIKit
 
 class ViewController: UIViewController {
 	
+	var UpdateUrlToken: NotificationCenter.ObservationToken! = nil
+	var UpdateContentToken: NotificationCenter.ObservationToken! = nil
+
 	@IBOutlet var statusLabel: UILabel!
 	@IBOutlet var playButton: UIButton!
 	@IBOutlet var folderLabel: UILabel!
@@ -39,12 +42,45 @@ class ViewController: UIViewController {
 		self.updateFolderLabel()
 		
 		// フォルダ変更通知検知開始
-		NotificationCenter.default.addObserver(self, selector: #selector(updateUrl), name: ShortcutApp.UpdateUrlNotification, object: nil)
+		self.UpdateUrlToken = NotificationCenter.default.addObserver(for: UpdateUrlMessage.self) { message in
+			#if DEBUG
+			NSLog("UpdateUrl")
+			#endif
+			
+			self.updateFolderLabel()
+		}
+		
 		// 画面更新通知検知開始
-		NotificationCenter.default.addObserver(self, selector: #selector(updateContent), name: ShortcutApp.UpdateContentNotification, object: nil)
+		self.UpdateContentToken = NotificationCenter.default.addObserver(for: UpdateContentMessage.self) { message in
+			#if DEBUG
+			NSLog("UpdateContent")
+			#endif
+			
+			// AppIntentの実行が終了するとneedUpdateContentがtrueになるので、UIのenableと画面更新
+			if ShortcutApp.shared.needUpdateContent {
+				ShortcutApp.shared.needUpdateContent = false
+				
+				self.statusLabel.text = String(localized: "Waiting")
+				self.statusLabel.textColor = UIColor.label
+				self.playButton.isEnabled = true
+				self.folderButton.isEnabled = true
+				
+				// 内容更新
+				self.tableView.reloadData()
+			}
+			
+			// AppIntentからの実行中は、操作して欲しくないUIはdisable
+			if ShortcutApp.shared.startedType == .fromAppIntent {
+				
+				self.statusLabel.text = String(localized: "Running from a shortcut")
+				self.statusLabel.textColor = UIColor.systemRed
+				self.playButton.isEnabled = false
+				self.folderButton.isEnabled = false
+			}
+		}
 		
 		// 画面を更新(AppIntentで実行されてから画面がロードされる場合があるため)
-		NotificationCenter.default.post(name: ShortcutApp.UpdateContentNotification, object: self, userInfo: nil)
+		NotificationCenter.default.post(UpdateContentMessage(), subject: self)
 
 	}
 	
@@ -56,38 +92,7 @@ class ViewController: UIViewController {
 			self.folderLabel.text = String(localized: "Not Set")
 		}
 	}
-
 	
-	@objc func updateUrl(notification: Notification) {
-		self.updateFolderLabel()
-	}
-	
-	@objc func updateContent(notification: Notification) {
-		
-		// AppIntentの実行が終了するとneedUpdateContentがtrueになるので、UIのenableと画面更新
-		if ShortcutApp.shared.needUpdateContent {
-			ShortcutApp.shared.needUpdateContent = false
-			
-			self.statusLabel.text = String(localized: "Waiting")
-			self.statusLabel.textColor = UIColor.label
-			self.playButton.isEnabled = true
-			self.folderButton.isEnabled = true
-			
-			// 内容更新
-			self.tableView.reloadData()
-		}
-		
-		// AppIntentからの実行中は、操作して欲しくないUIはdisable
-		if ShortcutApp.shared.startedType == .fromAppIntent {
-			
-			self.statusLabel.text = String(localized: "Running from a shortcut")
-			self.statusLabel.textColor = UIColor.systemRed
-			self.playButton.isEnabled = false
-			self.folderButton.isEnabled = false
-		}
-		
-	}
-
 	@IBAction func playButtonAction(_ sender: Any) {
 		
 		if ShortcutApp.shared.url == nil {

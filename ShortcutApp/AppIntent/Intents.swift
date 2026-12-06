@@ -47,7 +47,7 @@ struct ListFilesIntent: LongRunningIntent, CancellableIntent {
 		}
 		
 		shortcutApp.startedType = .fromAppIntent
-		NotificationCenter.default.post(name: ShortcutApp.UpdateContentNotification, object: self, userInfo: nil)
+		NotificationCenter.default.post(UpdateContentMessage(), subject: self as AnyObject)
 		
 		let result = try await performBackgroundTask { @Sendable in
 			var files: [URL] = []
@@ -81,7 +81,7 @@ struct ListFilesIntent: LongRunningIntent, CancellableIntent {
 		shortcutApp.files = result
 		shortcutApp.startedType = .none
 		shortcutApp.needUpdateContent = true
-		NotificationCenter.default.post(name: ShortcutApp.UpdateContentNotification, object: self, userInfo: nil)
+		NotificationCenter.default.post(UpdateContentMessage(), subject: self as AnyObject)
 		
 		return .result()
 	}

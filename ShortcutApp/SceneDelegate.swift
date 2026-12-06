@@ -24,11 +24,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 	}
 
 	func sceneWillEnterForeground(_ scene: UIScene) {
-		NotificationCenter.default.post(name: ShortcutApp.WillEnterForegroundNotification, object: self, userInfo: nil)
 	}
 
 	func sceneDidEnterBackground(_ scene: UIScene) {
-		NotificationCenter.default.post(name: ShortcutApp.DidEnterBackgroundNotification, object: self, userInfo: nil)
 	}
 	
 }

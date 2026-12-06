@@ -10,18 +10,20 @@ enum StartedType: Int {
 	case fromAppIntent = 2 // AppIntentから実行中
 }
 
+struct UpdateUrlMessage: NotificationCenter.MainActorMessage {
+	typealias Subject = AnyObject
+}
+
+struct UpdateContentMessage: NotificationCenter.MainActorMessage {
+	typealias Subject = AnyObject
+}
+
 // MVCのモデル
 @MainActor class ShortcutApp {
 	static let shared: ShortcutApp = ShortcutApp()
 	
 	// ユーザーデフォルトキー
 	nonisolated static let BookmarkDataKey: String = "bookmarkData" // フォルダのBookmarkData
-	
-	// 通知
-	static let WillEnterForegroundNotification: NSNotification.Name = NSNotification.Name(rawValue: "WillEnterForegroundNotification")
-	static let DidEnterBackgroundNotification: NSNotification.Name = NSNotification.Name(rawValue: "DidEnterBackgroundNotification")
-	static let UpdateUrlNotification: NSNotification.Name = NSNotification.Name(rawValue: "UpdateUrlNotification")
-	static let UpdateContentNotification: NSNotification.Name = NSNotification.Name(rawValue: "UpdateContentNotification")
 	
 	var files: [URL] = []
 	var url: URL! = nil { // updateBookmarkで更新あり
@@ -37,6 +39,8 @@ enum StartedType: Int {
 	var backgroundTaskIdentifier: UIBackgroundTaskIdentifier = .invalid
 	var startedType: StartedType = .none
 	var needUpdateContent: Bool = false
+	var willEnterForegroundNotificationToken: NotificationCenter.ObservationToken! = nil
+	var didEnterBackgroundNotificationToken: NotificationCenter.ObservationToken! = nil
 	
 	// インスタンス生成禁止
 	private init() {
@@ -60,8 +64,36 @@ enum StartedType: Int {
 		}
 		
 		// フォアーグランド移行、バックグランド移行検知開始
-		NotificationCenter.default.addObserver(self, selector: #selector(willEnterForeground), name: ShortcutApp.WillEnterForegroundNotification, object: nil)
-		NotificationCenter.default.addObserver(self, selector: #selector(didEnterBackground), name: ShortcutApp.DidEnterBackgroundNotification, object: nil)
+		self.willEnterForegroundNotificationToken = NotificationCenter.default.addObserver(of: UIScene.self, for: .willEnterForeground) { message in
+			NSLog("[D]willEnterForegroundNotification")
+			
+			// サスペンドしないようにマークされたBackgroundTaskを解除(バックグランド30秒以内にフォアグラウンドにした場合)
+			// これをしないとendBackgroundTaskを呼べとのワーニングが出る
+			if self.backgroundTaskIdentifier != .invalid {
+				UIApplication.shared.endBackgroundTask(self.backgroundTaskIdentifier)
+				self.backgroundTaskIdentifier = .invalid
+			}
+		}
+		
+		self.didEnterBackgroundNotificationToken = NotificationCenter.default.addObserver(of: UIScene.self, for: .didEnterBackground) { message in
+			NSLog("[D]didEnterBackgroundNotification")
+			
+			// アプリがサスペンドをしないように処理継続のマークをする。
+			// 30秒以上経過して、ExpirationHandlerが呼ばれなければ強制終了になる。
+			self.backgroundTaskIdentifier = UIApplication.shared.beginBackgroundTask(withName: "BackgroundTask") {
+				// このハンドラーは、約30秒後に呼び出される。
+				NSLog("[I]Called BackgroundTask ExpirationHandler")
+				
+				if self.backgroundTaskIdentifier != .invalid {
+					UIApplication.shared.endBackgroundTask(self.backgroundTaskIdentifier)
+					self.backgroundTaskIdentifier = .invalid
+				}
+			}
+			
+			// expirationHandlerハンドラーが呼び出されるまでの時間を表示
+			NSLog("[D]BackgroundTask time remaining:\(UIApplication.shared.backgroundTimeRemaining)s")
+		}
+
 	}
 	
 	deinit {
@@ -136,48 +168,12 @@ enum StartedType: Int {
 				
 				// iOSでは、フォルダ名変更等でもisStaleがtrueにならないので必ず通知
 				self.url = url // Sandbox対応のurlに置き換え
-				NotificationCenter.default.post(name: ShortcutApp.UpdateUrlNotification, object: self, userInfo: nil)
+				NotificationCenter.default.post(UpdateUrlMessage(), subject: self)
 				
 			} catch let error as NSError {
 				NSLog("Error:%@[file=%@, line=%d]", error.localizedDescription, URL(withPath: #file).lastPathComponent, #line)
 			}
 		}
-	}
-	
-}
-
-private extension ShortcutApp {
-
-	@objc func willEnterForeground(notification: Notification) {
-		//NSLog("[D]ShortcutApp:willEnterForeground")
-		
-		// サスペンドしないようにマークされたBackgroundTaskを解除(バックグランド30秒以内にフォアグラウンドにした場合)
-		// これをしないとendBackgroundTaskを呼べとのワーニングが出る
-		if self.backgroundTaskIdentifier != .invalid {
-			UIApplication.shared.endBackgroundTask(self.backgroundTaskIdentifier)
-			self.backgroundTaskIdentifier = .invalid
-		}
-		
-	}
-	
-	@objc func didEnterBackground(notification: Notification) {
-		//NSLog("[D]ShortcutApp:didEnterBackground")
-		
-		// アプリがサスペンドをしないように処理継続のマークをする。
-		// 30秒以上経過して、ExpirationHandlerが呼ばれなければ強制終了になる。
-		self.backgroundTaskIdentifier = UIApplication.shared.beginBackgroundTask(withName: "BackgroundTask") {
-			// このハンドラーは、約30秒後に呼び出される。
-			NSLog("[I]Called BackgroundTask ExpirationHandler")
-			
-			if self.backgroundTaskIdentifier != .invalid {
-				UIApplication.shared.endBackgroundTask(self.backgroundTaskIdentifier)
-				self.backgroundTaskIdentifier = .invalid
-			}
-		}
-		
-		// expirationHandlerハンドラーが呼び出されるまでの時間を表示
-		NSLog("[D]BackgroundTask time remaining:\(UIApplication.shared.backgroundTimeRemaining)s")
-		
 	}
 	
 }
