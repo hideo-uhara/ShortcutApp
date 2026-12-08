@@ -64,8 +64,12 @@ struct UpdateContentMessage: NotificationCenter.MainActorMessage {
 		}
 		
 		// フォアーグランド移行、バックグランド移行検知開始
-		self.willEnterForegroundNotificationToken = NotificationCenter.default.addObserver(of: UIScene.self, for: .willEnterForeground) { message in
+		self.willEnterForegroundNotificationToken = NotificationCenter.default.addObserver(of: UIScene.self, for: .willEnterForeground) { [weak self] message in
 			NSLog("[D]willEnterForegroundNotification")
+			
+			guard let self = self else {
+				return
+			}
 			
 			// サスペンドしないようにマークされたBackgroundTaskを解除(バックグランド30秒以内にフォアグラウンドにした場合)
 			// これをしないとendBackgroundTaskを呼べとのワーニングが出る
@@ -75,8 +79,12 @@ struct UpdateContentMessage: NotificationCenter.MainActorMessage {
 			}
 		}
 		
-		self.didEnterBackgroundNotificationToken = NotificationCenter.default.addObserver(of: UIScene.self, for: .didEnterBackground) { message in
+		self.didEnterBackgroundNotificationToken = NotificationCenter.default.addObserver(of: UIScene.self, for: .didEnterBackground) { [weak self] message in
 			NSLog("[D]didEnterBackgroundNotification")
+			
+			guard let self = self else {
+				return
+			}
 			
 			// アプリがサスペンドをしないように処理継続のマークをする。
 			// 30秒以上経過して、ExpirationHandlerが呼ばれなければ強制終了になる。
@@ -96,6 +104,7 @@ struct UpdateContentMessage: NotificationCenter.MainActorMessage {
 
 	}
 	
+	// staticで保持しているのみなので呼ばれることはない
 	deinit {
 		if self.isStartAccessingSecurityScopedResource {
 			self.url.stopAccessingSecurityScopedResource()

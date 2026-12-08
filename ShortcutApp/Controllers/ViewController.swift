@@ -42,19 +42,27 @@ class ViewController: UIViewController {
 		self.updateFolderLabel()
 		
 		// フォルダ変更通知検知開始
-		self.UpdateUrlToken = NotificationCenter.default.addObserver(for: UpdateUrlMessage.self) { message in
+		self.UpdateUrlToken = NotificationCenter.default.addObserver(for: UpdateUrlMessage.self) { [weak self] message in
 			#if DEBUG
 			NSLog("UpdateUrl")
 			#endif
+			
+			guard let self = self else {
+				return
+			}
 			
 			self.updateFolderLabel()
 		}
 		
 		// 画面更新通知検知開始
-		self.UpdateContentToken = NotificationCenter.default.addObserver(for: UpdateContentMessage.self) { message in
+		self.UpdateContentToken = NotificationCenter.default.addObserver(for: UpdateContentMessage.self) { [weak self] message in
 			#if DEBUG
 			NSLog("UpdateContent")
 			#endif
+			
+			guard let self = self else {
+				return
+			}
 			
 			// AppIntentの実行が終了するとneedUpdateContentがtrueになるので、UIのenableと画面更新
 			if ShortcutApp.shared.needUpdateContent {
